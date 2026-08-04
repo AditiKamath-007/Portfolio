@@ -1,0 +1,122 @@
+<!-- PASTE THIS ENTIRE BLOCK to replace your existing patents <script> block -->
+<script>
+var PATENTS = [
+  {
+    img:    "",                   // ← put your patent filename here e.g. "patent.jpg"
+    title:  "Vein Finder",
+    number: "IN 504810-001",
+    year:   "2026",
+    desc:   "Certificate of Registration of Design"
+  },
+  // add more below:
+  // { img: "patent2.jpg", title: "Title", number: "IN XXXXXX", year: "2024", desc: "" },
+];
+
+(function initPatents(){
+  var track   = document.getElementById('pt-track');
+  var dotsW   = document.getElementById('pt-dots');
+  var prevBtn = document.getElementById('pt-prev');
+  var nextBtn = document.getElementById('pt-next');
+  var lb      = document.getElementById('pt-lb');
+  var lbBg    = document.getElementById('pt-lb-bg');
+  var lbImg   = document.getElementById('pt-lb-img');
+  var lbTitle = document.getElementById('pt-lb-title');
+  var lbNum   = document.getElementById('pt-lb-num');
+  var lbClose = document.getElementById('pt-lb-close');
+
+  if(!track){ console.warn('pt-track not found'); return; }
+
+  // always show at least 3 slots
+  var display = PATENTS.slice();
+  while(display.length < 3) display.push(null);
+
+  // build cards
+  display.forEach(function(p, i){
+    var card = document.createElement('div');
+    card.className = 'pt-card';
+
+    if(p && p.img){
+      // real patent with image
+      card.innerHTML =
+        '<img src="'+p.img+'" alt="'+p.title+'" loading="lazy">' +
+        '<div class="pt-card-ov">' +
+          '<div class="pt-card-title">'+p.title+'</div>' +
+          '<div class="pt-card-num">'+p.number+'</div>' +
+          '<div class="pt-card-year">'+p.year+'</div>' +
+        '</div>' +
+        '<div class="pt-card-zoom">' +
+          '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>' +
+        '</div>';
+      card.addEventListener('click', function(){ openLB(p); });
+
+    } else if(p && !p.img){
+      // patent defined but no image file yet — show info card
+      card.style.cssText += 'background:rgba(0,255,209,0.04);border:2px dashed rgba(0,255,209,0.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;';
+      card.innerHTML =
+        '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,255,209,0.4)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>' +
+        '<div style="font-size:11px;font-weight:700;color:#fff;line-height:1.3">'+p.title+'</div>' +
+        '<div style="font-size:10px;color:rgba(0,255,209,0.6);letter-spacing:.08em">'+p.number+'</div>' +
+        '<div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:4px">Add image file</div>';
+
+    } else {
+      // empty placeholder slot
+      card.style.cssText += 'background:rgba(255,255,255,0.02);border:1px dashed rgba(0,255,209,0.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0.3;';
+      card.innerHTML =
+        '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(0,255,209,0.3)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/></svg>' +
+        '<span style="font-size:10px;color:rgba(255,255,255,0.3)">Add patent</span>';
+    }
+
+    track.appendChild(card);
+  });
+
+  // dots — one per real patent
+  var cur = 0;
+  var dots = PATENTS.map(function(_, i){
+    var d = document.createElement('div');
+    d.className = 'pt-dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', function(){ goTo(i); });
+    dotsW.appendChild(d);
+    return d;
+  });
+
+  if(prevBtn) prevBtn.disabled = true;
+  if(PATENTS.length <= 1 && nextBtn) nextBtn.disabled = true;
+
+  function goTo(idx){
+    idx = Math.max(0, Math.min(PATENTS.length - 1, idx));
+    cur = idx;
+    var cards = track.querySelectorAll('.pt-card');
+    if(cards[idx]){
+      var cardW = cards[idx].offsetWidth + 24;
+      track.style.transform = 'translateX(-' + (cur * cardW) + 'px)';
+    }
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); });
+    if(prevBtn) prevBtn.disabled = (cur === 0);
+    if(nextBtn) nextBtn.disabled = (cur >= PATENTS.length - 1);
+  }
+
+  if(prevBtn) prevBtn.addEventListener('click', function(){ goTo(cur - 1); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ goTo(cur + 1); });
+  window.addEventListener('resize', function(){ goTo(cur); });
+
+  // LIGHTBOX
+  function openLB(p){
+    if(!lb) return;
+    lbImg.src     = p.img;
+    lbTitle.textContent = p.title;
+    lbNum.textContent   = p.number + ' · ' + p.year;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB(){
+    if(!lb) return;
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function(){ lbImg.src = ''; }, 320);
+  }
+  if(lbClose) lbClose.addEventListener('click', closeLB);
+  if(lbBg)    lbBg.addEventListener('click', closeLB);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLB(); });
+
+})();
+</script>
