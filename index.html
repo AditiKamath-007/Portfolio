@@ -968,6 +968,7 @@ letter-spacing:.15em;
   }
   .pt-track-wrap {
     padding: 0 7vw;
+    min-height: 400px;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
   }
@@ -978,7 +979,9 @@ letter-spacing:.15em;
 }
 @media (max-width: 480px) {
   .pt-card { width: calc((100vw - 14vw) / 2.2); }
+  
 }
+
 
 /* ASPIRATIONS */
 #asp{position:relative;z-index:1;min-height:50vh;display:flex;align-items:center;justify-content:center;padding:90px 10vw;background:linear-gradient(135deg,#021A1A 0%,#010a0a 50%,#000 100%);text-align:center;overflow:hidden}
@@ -1324,6 +1327,27 @@ pointer-events:none;
   <div id="row3" class="cr-row"></div>
 </section>
 
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ab-inner">
+    <div class="ab-left reveal">
+      <div class="ab-h">ABOUT<br>ME</div>
+      <div class="ab-bar"></div>
+      <div class="ab-blobs"><div class="blb b1"></div><div class="blb b2"></div></div>
+    </div>
+    <div class="ab-right reveal">
+      <p class="ab-text" id="ab-text">Your about me text here.</p>
+      <a href="#contact" class="ab-btn">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- sticky sections — built entirely by JS -->
+<div class="sticky-wrapper" id="qualifications"></div>
+<div class="sticky-wrapper" id="achievements"></div>
+<div class="sticky-wrapper" id="projects"></div>
+
 <!-- ===== SECTION: PATENTS ===== -->
 <!-- 
   HOW TO ADD PATENTS:
@@ -1393,6 +1417,30 @@ pointer-events:none;
 <div class="sticky-wrapper" id="qualifications"></div>
 <div class="sticky-wrapper" id="achievements"></div>
 <div class="sticky-wrapper" id="projects"></div>
+
+<!-- ASPIRATIONS -->
+<section id="asp">
+  <div class="asp-orb"></div>
+  <div class="asp-in reveal">
+    <div class="asp-h" id="asp-h">WHERE I'M<br>HEADED</div>
+    <p class="asp-t" id="asp-t">Your aspirations text here.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="ct-h">LET'S<br>CONNECT</div>
+    <div class="ct-email">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(0,255,209,.65)"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span id="ct-email-v"></span>
+    </div>
+    <div class="ct-grid" id="ct-grid"></div>
+    <div class="ct-foot"><div class="ct-fn" id="ct-fn"></div><div class="ct-cp">© 2025 · Built with passion</div></div>
+    <div class="ct-txt">
+</div>
+  </div>
+</section>
 
 <!-- ASPIRATIONS -->
 <section id="asp">
@@ -1881,7 +1929,7 @@ new IntersectionObserver(es=>{
    ============================================================ */
 var PATENTS = [
   {
-    img:    "patent.png",       // path to your patent image (portrait JPG/PNG)
+    img:    "patent.jpg",       // path to your patent image (portrait JPG/PNG)
     title:  "Vein Finder",
     number: "504810-001",  // patent number
     year:   "2026",
