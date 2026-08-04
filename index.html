@@ -692,6 +692,294 @@ letter-spacing:.15em;
 .proj-img img,.proj-img video{width:100%;height:100%;object-fit:cover;border-radius:7px}
 .proj-img.ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.07);font-size:10px}
 
+/* ── PATENTS SECTION ──────────────────────────────── */
+#patents {
+  position: relative;
+  z-index: 1;
+  padding: 90px 0 80px;
+  background: linear-gradient(160deg, #000 0%, #001a1a 50%, #000 100%);
+  overflow: hidden;
+}
+
+/* faint decorative bg grid */
+.pt-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,209,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,209,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.pt-inner { position: relative; z-index: 1; }
+
+/* heading block */
+.pt-head {
+  padding: 0 7vw;
+  margin-bottom: 44px;
+}
+.pt-lbl {
+  font-size: 10px;
+  color: rgba(0,255,209,.38);
+  letter-spacing: .4em;
+  font-family: var(--font-b);
+  margin-bottom: 8px;
+}
+.pt-h {
+  font-family: var(--font-d);
+  font-size: clamp(44px, 7.5vw, 92px);
+  color: #fff;
+  line-height: .9;
+  margin-bottom: 16px;
+}
+.pt-bar {
+  width: 72px; height: 3px;
+  background: linear-gradient(to right, var(--teal), transparent);
+  border-radius: 2px;
+}
+
+/* track wrapper — clips overflow, shows ~1 full card + peek of next */
+.pt-track-wrap {
+  overflow: hidden;
+  padding: 0 7vw;
+  /* mask edges for smooth fade-out effect */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+/* flex row of patent cards */
+.pt-track {
+  display: flex;
+  gap: 24px;
+  transition: transform .45s cubic-bezier(.4,0,.2,1);
+  will-change: transform;
+  align-items: flex-start;
+}
+
+/* single patent card — A4/portrait document ratio ~3:4 */
+.pt-card {
+  /* On desktop: show ~2.5 cards at once */
+  flex-shrink: 0;
+  width: calc((100vw - 14vw - 24px * 2) / 2.6);
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(0,255,209,.15);
+  background: #0a0a0a;
+  cursor: none;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.pt-card:hover {
+  border-color: rgba(0,255,209,.5);
+  box-shadow: 0 0 28px rgba(0,255,209,.18);
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* patent image fills card — scale to fit so full doc is visible */
+.pt-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  background: #f5f0e8; /* cream bg matches paper */
+  display: block;
+  transition: opacity .3s;
+}
+
+/* overlay on hover */
+.pt-card-ov {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.3) 50%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.pt-card:hover .pt-card-ov { opacity: 1; }
+
+.pt-card-title {
+  font-family: var(--font-b);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+.pt-card-num {
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: .08em;
+}
+.pt-card-year {
+  font-size: 10px;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+}
+
+/* zoom icon on hover */
+.pt-card-zoom {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 30px; height: 30px;
+  background: rgba(0,0,0,.6);
+  border: 1px solid rgba(0,255,209,.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity .25s, background .2s;
+}
+.pt-card:hover .pt-card-zoom { opacity: 1; }
+.pt-card-zoom svg { width: 14px; height: 14px; stroke: var(--teal); fill: none; stroke-width: 2; }
+
+/* placeholder when no image */
+.pt-card-ph {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px;
+  color: rgba(0,255,209,.2);
+  font-size: 11px; text-align: center;
+  padding: 16px;
+}
+.pt-card-ph svg { width: 32px; height: 32px; stroke: rgba(0,255,209,.25); fill: none; stroke-width: 1; }
+
+/* arrows + dots */
+.pt-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 0 7vw;
+}
+.pt-arr {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(0,255,209,.07);
+  border: 1px solid rgba(0,255,209,.22);
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: background .2s, border-color .2s;
+}
+.pt-arr:hover:not(:disabled) {
+  background: rgba(0,255,209,.18);
+  border-color: var(--teal);
+}
+.pt-arr:disabled { opacity: .22; pointer-events: none; }
+.pt-arr svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.pt-dots { display: flex; gap: 7px; align-items: center; }
+.pt-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(0,255,209,.2);
+  transition: background .2s, transform .2s;
+  cursor: none;
+}
+.pt-dot.on { background: var(--teal); transform: scale(1.5); box-shadow: 0 0 5px var(--teal); }
+
+/* ── LIGHTBOX ─────────────────────────────────────── */
+.pt-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.pt-lb.open { opacity: 1; pointer-events: all; }
+
+.pt-lb-bg {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.92);
+  backdrop-filter: blur(12px);
+  cursor: none;
+}
+
+.pt-lb-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 92vh;
+  animation: lbIn .3s ease forwards;
+}
+@keyframes lbIn {
+  from { transform: scale(.92); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.pt-lb-img {
+  /* show full A4 patent document */
+  max-height: 85vh;
+  max-width: 92vw;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 60px rgba(0,255,209,.2), 0 40px 80px rgba(0,0,0,.6);
+  border: 1px solid rgba(0,255,209,.2);
+  background: #f5f0e8;
+}
+
+.pt-lb-info {
+  margin-top: 16px;
+  text-align: center;
+}
+.pt-lb-title {
+  font-family: var(--font-d);
+  font-size: clamp(18px, 2.5vw, 28px);
+  color: #fff;
+  letter-spacing: .05em;
+  margin-bottom: 4px;
+}
+.pt-lb-num {
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: .15em;
+}
+
+.pt-lb-close {
+  position: absolute;
+  top: -14px; right: -14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.8);
+  border: 1px solid rgba(0,255,209,.3);
+  color: rgba(255,255,255,.7);
+  font-size: 14px;
+  cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .2s, color .2s;
+  z-index: 2;
+}
+.pt-lb-close:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ── MOBILE ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* On mobile: show ~2.5 cards at once */
+  .pt-card {
+    width: calc((100vw - 14vw) / 2.6);
+  }
+  .pt-track-wrap {
+    padding: 0 7vw;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+  .pt-card-title, .pt-card-num, .pt-card-year { font-size: 8px; }
+  .pt-card-ov { padding: 8px; }
+  .pt-card:hover { transform: translateY(-3px) scale(1.02); }
+  .pt-lb-img { max-height: 75vh; max-width: 95vw; }
+}
+@media (max-width: 480px) {
+  .pt-card { width: calc((100vw - 14vw) / 2.2); }
+}
+
 /* ASPIRATIONS */
 #asp{position:relative;z-index:1;min-height:50vh;display:flex;align-items:center;justify-content:center;padding:90px 10vw;background:linear-gradient(135deg,#021A1A 0%,#010a0a 50%,#000 100%);text-align:center;overflow:hidden}
 #asp::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 30%, rgba(0,255,209,.15), transparent 60%);pointer-events:none}
@@ -991,6 +1279,7 @@ pointer-events:none;
     <li><a href="#qualifications"><span class="ni">04</span>Education</a></li>
     <li><a href="#achievements"><span class="ni">05</span>Achievements</a></li>
     <li><a href="#projects"><span class="ni">06</span>Projects</a></li>
+    <li><a href="#patents"><span class="ni">06</span>Patents</a></li>
     <li><a href="#asp"><span class="ni">07</span>Goals</a></li>
     <li><a href="#contact"><span class="ni">08</span>Contact</a></li>
   </ul>
@@ -1017,14 +1306,9 @@ pointer-events:none;
     <span class="h-name" id="h-name">YOUR NAME</span>
   </div>
   <div class="h-photo-wrap">
-    <div class="h-glow" id="h-glow"></div>
-    <img id="hero-photo" src="your-photo.png" alt="Profile"
-         onerror="this.style.display='none';document.getElementById('h-ph').style.display='flex'">
-    <div class="h-photo-ph" id="h-ph" style="display:none">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-      <span>Add your-photo.png<br><small>(transparent background PNG)</small></span>
-    </div>
-  </div>
+  <div class="h-glow" id="h-glow"></div>
+  <img id="hero-photo" src="your-photo.png" alt="Profile">
+</div>
   <div class="h-role">
     <div class="h-role-title" id="h-role">YOUR ROLE</div>
     <div class="h-role-sub" id="h-role-sub">— Based in Your City</div>
@@ -1038,6 +1322,56 @@ pointer-events:none;
   <div id="row1" class="cr-row"></div>
   <div id="row2" class="cr-row"></div>
   <div id="row3" class="cr-row"></div>
+</section>
+
+<!-- ===== SECTION: PATENTS ===== -->
+<!-- 
+  HOW TO ADD PATENTS:
+  In the PATENTS array below, add objects like:
+  { img: "patent1.jpg", title: "Patent Title", number: "IN 202341XXXXXX", year: "2024", desc: "Short description" }
+  img can be jpg/png of the patent document (portrait orientation works best)
+-->
+
+<section id="patents">
+  <div class="pt-bg"></div>
+  <div class="pt-inner">
+
+    <div class="pt-head">
+      <div class="pt-lbl">INTELLECTUAL PROPERTY</div>
+      <h2 class="pt-h">PATENTS</h2>
+      <div class="pt-bar"></div>
+    </div>
+
+    <!-- carousel track -->
+    <div class="pt-track-wrap">
+      <div class="pt-track" id="pt-track"></div>
+    </div>
+
+    <!-- arrows -->
+    <div class="pt-arrows">
+      <button class="pt-arr" id="pt-prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="pt-dots" id="pt-dots"></div>
+      <button class="pt-arr" id="pt-next" aria-label="Next">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="pt-lb" id="pt-lb">
+    <div class="pt-lb-bg" id="pt-lb-bg"></div>
+    <div class="pt-lb-box">
+      <button class="pt-lb-close" id="pt-lb-close">✕</button>
+      <img class="pt-lb-img" id="pt-lb-img" src="" alt="Patent">
+      <div class="pt-lb-info">
+        <div class="pt-lb-title" id="pt-lb-title"></div>
+        <div class="pt-lb-num" id="pt-lb-num"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ABOUT -->
@@ -1142,12 +1476,13 @@ I’m constantly learning, experimenting, and creating projects that challenge m
   ],
 
   projects: [
-    {num:"01",title:"Vein Finder",  client:"Client / Context",desc:"Developed a Vein Finder prototype using LED arrays and custom-designed circuitry to improve vein visibility for medical and first-aid applications. Alongside hardware experimentation and testing, I also designed and 3D printed the device housing, combining electronics with practical product design. This project strengthened my skills in prototyping, hardware development, and healthcare-focused innovation.",tags:["3D-Printing","Hardware","Health Care"],   images:["pro1-1.png","pro1-2.png","pro1-3.png","pro1-4.png","patent.png"],video:"",link:""},
+    {num:"01",title:"Vein Finder",  client:"Client / Context",desc:"Developed a Vein Finder prototype using LED arrays and custom-designed circuitry to improve vein visibility for medical and first-aid applications. Alongside hardware experimentation and testing, I also designed and 3D printed the device housing, combining electronics with practical product design. This project strengthened my skills in prototyping, hardware development, and healthcare-focused innovation.",tags:["3D-Printing","Hardware","Health Care"],   images:["pro1-1.png","pro1-2.png","pro1-3.png","pro1-4.png"],video:"",link:""},
     // {num:"02",title:"Project Name Two",  client:"Client / Context",desc:"Short description of this project and the outcome achieved.",tags:["Python","ML","TensorFlow"],   images:["","","","","",""],   video:"",link:""},
     // {num:"03",title:"Project Name Three",client:"Client / Context",desc:"Short description of this project and the outcome achieved.",tags:["Blender","Unity","C#"],        images:["","","","","",""],video:"",link:""},
     // {num:"04",title:"Project Name Four", client:"Client / Context",desc:"Short description of this project and the outcome achieved.",tags:["Swift","iOS","Firebase"],       images:["","","","","",""],   video:"",link:""},
     // {num:"05",title:"Project Name Five", client:"Client / Context",desc:"Short description of this project and the outcome achieved.",tags:["After Effects","Premiere"],     images:["","","","","",""],   video:"",link:""},
   ],
+
 
   aspirationsH: "WHERE I'M\nHEADED",
   aspirationsT: `I’m driven by the idea of building technology that feels immersive, meaningful, and future-focused. 
@@ -1539,6 +1874,134 @@ document.querySelectorAll('.reveal').forEach(el=>{
 new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting) document.querySelectorAll('.qi').forEach((el,i)=>setTimeout(()=>el.classList.add('vis'),i*110));});
 },{threshold:.08}).observe(document.getElementById('qualifications'));
+
+
+  /* ============================================================
+   ✏️  PATENTS — add yours here
+   ============================================================ */
+var PATENTS = [
+  {
+    img:    "patent.png",       // path to your patent image (portrait JPG/PNG)
+    title:  "Vein Finder",
+    number: "504810-001",  // patent number
+    year:   "2026",
+    desc:   "A device that uses LED arrays and custom-designed circuitry to improve vein visibility for medical and first-aid applications. The device housing is designed and 3D printed, combining electronics with practical product design. "
+  },
+  // ── add more patents below ──
+  // {
+  //   img:    "patent2.jpg",
+  //   title:  "Second Patent Title",
+  //   number: "IN 202341XXXXXX",
+  //   year:   "2024",
+  //   desc:   "Brief description."
+  // },
+];
+
+(function initPatents(){
+  const track  = document.getElementById('pt-track');
+  const dotsW  = document.getElementById('pt-dots');
+  const prevBtn= document.getElementById('pt-prev');
+  const nextBtn= document.getElementById('pt-next');
+  const lb     = document.getElementById('pt-lb');
+  const lbBg   = document.getElementById('pt-lb-bg');
+  const lbImg  = document.getElementById('pt-lb-img');
+  const lbTitle= document.getElementById('pt-lb-title');
+  const lbNum  = document.getElementById('pt-lb-num');
+  const lbClose= document.getElementById('pt-lb-close');
+
+  // pad with empty slots if fewer than 3 patents
+  const display = [...PATENTS];
+  while(display.length < 3) display.push(null); // null = placeholder
+
+  // build cards
+  display.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'pt-card';
+
+    if(p && p.img) {
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <div class="pt-card-ov">
+          <div class="pt-card-title">${p.title}</div>
+          <div class="pt-card-num">${p.number}</div>
+          <div class="pt-card-year">${p.year}</div>
+        </div>
+        <div class="pt-card-zoom">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>`;
+      card.addEventListener('click', () => openLB(p));
+    } else if(p) {
+      // patent object but no image yet
+      card.innerHTML = `
+        <div class="pt-card-ph">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <span>${p.title || 'Add patent image'}</span>
+        </div>`;
+    } else {
+      // empty placeholder slot
+      card.innerHTML = `
+        <div class="pt-card-ph">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/></svg>
+          <span style="opacity:.4">Add patent</span>
+        </div>`;
+      card.style.opacity = '.35';
+      card.style.borderStyle = 'dashed';
+    }
+
+    track.appendChild(card);
+  });
+
+  // dots — one per real patent only
+  const realCount = PATENTS.length;
+  let cur = 0;
+  const dots = PATENTS.map((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'pt-dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsW.appendChild(d);
+    return d;
+  });
+
+  if(PATENTS.length <= 1) { prevBtn.disabled = true; nextBtn.disabled = true; }
+
+  function goTo(idx){
+    idx = Math.max(0, Math.min(PATENTS.length - 1, idx));
+    cur = idx;
+    // slide track so clicked patent is at position 0 (left)
+    const card = track.children[idx];
+    const cardW = card.offsetWidth + 24; // card width + gap
+    track.style.transform = `translateX(-${cur * cardW}px)`;
+    dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur >= PATENTS.length - 1;
+  }
+
+  prevBtn.addEventListener('click', () => goTo(cur - 1));
+  nextBtn.addEventListener('click', () => goTo(cur + 1));
+
+  // recalculate on resize
+  window.addEventListener('resize', () => goTo(cur));
+
+  // LIGHTBOX
+  function openLB(p){
+    lbImg.src = p.img;
+    lbTitle.textContent = p.title;
+    lbNum.textContent = p.number + ' · ' + p.year;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    // small delay before clearing src so close animation plays
+    setTimeout(() => { lbImg.src = ''; }, 320);
+  }
+  lbClose.addEventListener('click', closeLB);
+  lbBg.addEventListener('click', closeLB);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLB(); });
+
+
+});
 </script>
 </body>
 </html>
