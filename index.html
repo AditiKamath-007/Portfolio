@@ -1149,7 +1149,11 @@ text-transform:uppercase;
 }
 
 @media(max-width:768px){
-  .h-role{right:3vw;top:auto;bottom:105px;transform:none}
+  .h-name-block{top:18%;transform:translate(-50%,0);z-index:10}
+  .h-name{font-size:clamp(54px,14vw,96px)}
+  .h-photo-wrap{bottom:0}
+  #hero-photo{height:clamp(320px,58vh,500px);z-index:1}
+  .h-role{right:3vw;top:auto;bottom:30px;transform:none;z-index:11}
   .ab-inner{grid-template-columns:1fr;gap:34px}
   .ach-lay{grid-template-columns:1fr;gap:24px}
   .proj-pin{grid-template-columns:1fr}
