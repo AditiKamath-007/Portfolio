@@ -641,9 +641,17 @@ transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
 .qi-year{font-size:12px;color:var(--teal);font-weight:600}
 
 /* ACHIEVEMENTS */
+#achievements{margin-bottom:60px;position:relative;z-index:2}
 #achievements .sticky-stage{background:linear-gradient(135deg,#021A1A 0%,#000 100%);position:relative}
 #achievements .sticky-stage::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%, rgba(0,255,209,.07), transparent 50%);pointer-events:none}
-#achievements .sticky-card{flex-direction:column;gap:0}
+#achievements .sticky-card{flex-direction:column;gap:0;padding-bottom:100px}
+#achievements .s-nav{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:14px;pointer-events:auto}
+#achievements .s-btn{background:rgba(0,255,209,.14);border:1.5px solid var(--teal);color:var(--teal);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all .25s ease;padding:0;line-height:1;box-shadow:0 0 15px rgba(0,255,209,.25)}
+#achievements .s-btn:hover:not(:disabled){background:var(--teal);color:var(--black);box-shadow:0 0 25px var(--teal);transform:scale(1.1)}
+#achievements .s-btn:disabled{opacity:.25;cursor:not-allowed;border-color:rgba(0,255,209,.2);box-shadow:none}
+#achievements .s-dots{display:flex;gap:8px;align-items:center}
+#achievements .s-dot{width:8px;height:8px;border-radius:50%;background:rgba(0,255,209,.25);transition:all .25s ease;cursor:pointer}
+#achievements .s-dot.on{background:var(--teal);transform:scale(1.6);box-shadow:0 0 10px var(--teal)}
 .ach-top{width:100%;max-width:1080px;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
 .ach-slbl{font-size:10px;color:rgba(0,255,209,.38);letter-spacing:.35em}
 .ach-ctr{
@@ -664,6 +672,7 @@ letter-spacing:.15em;
 .ach-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,.52)}
 
 /* PROJECTS */
+#projects{margin-top:60px;position:relative;z-index:2}
 #projects .sticky-stage{background:linear-gradient(160deg,#040D1C 0%,#000 100%);position:relative}
 #projects .sticky-stage::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 60%, rgba(100,200,255,.06), transparent 50%);pointer-events:none}
 #projects .sticky-card{flex-direction:column;align-items:stretch;justify-content:center;padding:48px 7vw}
@@ -1134,18 +1143,26 @@ text-transform:uppercase;
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease;position:relative;z-index:2}
 .reveal.vis{opacity:1;transform:translateY(0)}
 
-/* MOBILE */
+/* MOBILE & TABLET RESPONSIVENESS */
+@media(max-width:900px){
+  .ct-grid{grid-template-columns:repeat(2,1fr)}
+}
+
 @media(max-width:768px){
   .h-role{right:3vw;top:auto;bottom:105px;transform:none}
   .ab-inner{grid-template-columns:1fr;gap:34px}
-  .ach-lay{grid-template-columns:1fr}
+  .ach-lay{grid-template-columns:1fr;gap:24px}
   .proj-pin{grid-template-columns:1fr}
-  .ct-grid{grid-template-columns:1fr 1fr}
-  .sticky-stage{position:relative;height:auto}
-  .sticky-card{position:relative;inset:auto;height:auto;min-height:100vh;opacity:1 !important;transform:none !important;pointer-events:all}
-  .s-nav{display:none}
+  #achievements{margin-bottom:30px}
+  #achievements .sticky-card{min-height:auto;padding:36px 5vw 86px}
+  #achievements .s-nav{display:flex !important;bottom:20px}
+  #projects{margin-top:30px}
   #cd,#cr{display:none}
   body{cursor:auto}
+}
+
+@media(max-width:540px){
+  .ct-grid{grid-template-columns:1fr}
 }
 
 /* ENHANCED AURORA */
@@ -1413,10 +1430,6 @@ pointer-events:none;
 <section id="contact">
   <div class="reveal">
     <div class="ct-h">LET'S<br>CONNECT</div>
-    <div class="ct-email">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(0,255,209,.65)"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      <span id="ct-email-v"></span>
-    </div>
     <div class="ct-grid" id="ct-grid"></div>
     <div class="ct-foot"><div class="ct-fn" id="ct-fn"></div><div class="ct-cp">© 2025 · Built with passion</div></div>
     <div class="ct-txt">
@@ -1516,7 +1529,8 @@ document.getElementById('hero-photo').src         = C.photo;
 document.getElementById('ab-text').textContent    = C.about;
 document.getElementById('asp-h').innerHTML        = C.aspirationsH.replace('\n','<br>');
 document.getElementById('asp-t').textContent      = C.aspirationsT;
-document.getElementById('ct-email-v').textContent = C.contact.gmail;
+const ctEmailEl = document.getElementById('ct-email-v');
+if(ctEmailEl) ctEmailEl.textContent = C.contact.gmail;
 document.getElementById('ct-fn').textContent      = C.name + ' · Portfolio';
 document.getElementById('nav-fn').textContent     = C.name + ' · Portfolio';
 
@@ -1628,28 +1642,34 @@ animRow(document.getElementById('row2'), 0.38);
 animRow(document.getElementById('row3'),-0.55);
 
 /* ============================================================
-   STICKY ENGINE
-   buildSticky(wrapperId, cardHTMLArray, bgCSS, scrollPerCard)
-   - wrapper height = 100vh + N * scrollPerCard
+   STICKY & SLIDER SECTION ENGINE
+   buildSticky(wrapperId, cardHTMLArray, bgCSS, scrollPerCard, opts)
+   - wrapper height = 100vh + N * scrollPerCard (if not disableScroll)
    - sticky-stage sticks, cards fade in/out based on scroll pos
    - also has prev/next buttons + dots for click navigation
    ============================================================ */
-function buildSticky(wid, cardHTMLs, bgCSS, scrollPerCard){
+function buildSticky(wid, cardHTMLs, bgCSS, scrollPerCard, opts){
+  opts = opts || {};
   const wrap=document.getElementById(wid);
+  if(!wrap) return;
   const N=cardHTMLs.length;
-  scrollPerCard = scrollPerCard || 450;
-  wrap.style.height=`calc(100vh + ${N*scrollPerCard}px)`;
+  
+  if(!opts.disableScroll){
+    scrollPerCard = scrollPerCard || 450;
+    wrap.style.height=`calc(100vh + ${N*scrollPerCard}px)`;
+  } else {
+    wrap.style.height='100vh';
+    wrap.style.marginTop='0';
+  }
 
   const stage=document.createElement('div');
   stage.className='sticky-stage';
   if(bgCSS) stage.style.cssText=bgCSS;
 
-  // counter top-right
   const ctr=document.createElement('div'); ctr.className='s-ctr';
-
+  if(N > 1) ctr.textContent='01 / ' + String(N).padStart(2,'0');
   stage.appendChild(ctr);
 
-  // build cards
   const cards=cardHTMLs.map((html,i)=>{
     const div=document.createElement('div');
     div.className='sticky-card'+(i===0?' active':'');
@@ -1658,22 +1678,8 @@ function buildSticky(wid, cardHTMLs, bgCSS, scrollPerCard){
     return div;
   });
 
-  // nav
-  const snav=document.createElement('div'); snav.className='s-nav';
-  const prev=document.createElement('button'); prev.className='s-btn'; prev.innerHTML='&#8592;'; prev.disabled=true;
-  const dotsW=document.createElement('div'); dotsW.className='s-dots';
-  const dots=cards.map((_,i)=>{
-    const d=document.createElement('div'); d.className='s-dot'+(i===0?' on':'');
-    d.addEventListener('click',()=>goTo(i));
-    dotsW.appendChild(d); return d;
-  });
-  const next=document.createElement('button'); next.className='s-btn'; next.innerHTML='&#8594;';
-  if(N<=1) next.disabled=true;
-  snav.append(prev,dotsW,next);
-  stage.appendChild(snav);
-  wrap.appendChild(stage);
-
   let cur=0;
+  let prev = null, next = null, dots = [];
 
   function goTo(idx){
     idx=Math.max(0,Math.min(N-1,idx));
@@ -1682,32 +1688,51 @@ function buildSticky(wid, cardHTMLs, bgCSS, scrollPerCard){
     const old=cur; cur=idx;
     setTimeout(()=>cards[old].classList.remove('prev'),460);
     cards[cur].classList.remove('prev'); cards[cur].classList.add('active');
-    dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+    if(dots.length) dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
     ctr.textContent=String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
-    prev.disabled=(cur===0); next.disabled=(cur===N-1);
-    // trigger qual animation
+    if(prev) prev.disabled=(cur===0);
+    if(next) next.disabled=(cur===N-1);
+
     if(wid==='qualifications'){
       document.querySelectorAll('.qi').forEach((el,i)=>setTimeout(()=>el.classList.add('vis'),i*110+60));
     }
   }
 
-  prev.addEventListener('click',()=>goTo(cur-1));
-  next.addEventListener('click',()=>goTo(cur+1));
+  if(!opts.hideNav && N > 1){
+    const snav=document.createElement('div'); snav.className='s-nav';
+    prev=document.createElement('button'); prev.className='s-btn'; prev.innerHTML='&#8592;'; prev.disabled=true;
+    const dotsW=document.createElement('div'); dotsW.className='s-dots';
+    dots=cards.map((_,i)=>{
+      const d=document.createElement('div'); d.className='s-dot'+(i===0?' on':'');
+      d.addEventListener('click',()=>goTo(i));
+      dotsW.appendChild(d); return d;
+    });
+    next=document.createElement('button'); next.className='s-btn'; next.innerHTML='&#8594;';
+    if(N<=1) next.disabled=true;
+    snav.append(prev,dotsW,next);
+    stage.appendChild(snav);
 
-  // scroll → card
-  let lastIdx=0;
-  function onScroll(){
-    const top=wrap.getBoundingClientRect().top;
-    const scrolled=-top;
-    if(scrolled<0) return;
-    const idx=Math.min(N-1,Math.floor(scrolled/scrollPerCard));
-    if(idx!==lastIdx){lastIdx=idx;goTo(idx);}
+    prev.addEventListener('click',()=>goTo(cur-1));
+    next.addEventListener('click',()=>goTo(cur+1));
   }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  onScroll();
+
+  wrap.appendChild(stage);
+
+  if(!opts.disableScroll){
+    let lastIdx=0;
+    function onScroll(){
+      const top=wrap.getBoundingClientRect().top;
+      const scrolled=-top;
+      if(scrolled<0) return;
+      const idx=Math.min(N-1,Math.floor(scrolled/scrollPerCard));
+      if(idx!==lastIdx){lastIdx=idx;goTo(idx);}
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
 }
 
-/* BUILD QUALIFICATIONS (1 card) */
+/* BUILD QUALIFICATIONS (Static section, no scroll buttons, natural height) */
 buildSticky('qualifications',[`
   <div class="qual-inner">
     <div class="sec-lbl">EDUCATION &amp; CREDENTIALS</div>
@@ -1715,20 +1740,18 @@ buildSticky('qualifications',[`
     <ul class="qual-list">
       ${C.qualifications.map((q,i)=>`
         <li class="qi" style="transition-delay:${i*.1}s">
-         
           <div class="qi-bar"></div>
           <div><div class="qi-deg">${q.degree}</div><div class="qi-inst">${q.institution}</div><div class="qi-year">${q.year}</div></div>
         </li>`).join('')}
     </ul>
   </div>`],
-  'background:linear-gradient(135deg,#003333 0%,#001a1a 40%,#000 100%)', 180);
+  'background:linear-gradient(135deg,#003333 0%,#001a1a 40%,#000 100%)', 0, { disableScroll: true, hideNav: true });
 
-/* BUILD ACHIEVEMENTS (one card per achievement) */
+/* BUILD ACHIEVEMENTS (Horizontal slider with navigation buttons under it, natural height) */
 buildSticky('achievements',
   C.achievements.map((a,i)=>`
     <div class="ach-top">
       <span class="ach-slbl">ACHIEVEMENTS</span>
-      
     </div>
     <div class="ach-lay">
       <div>${a.img
@@ -1737,7 +1760,7 @@ buildSticky('achievements',
       }</div>
       <div><div class="ach-title">${a.title}</div><div class="ach-desc">${a.desc}</div></div>
     </div>`),
-  'background:linear-gradient(135deg,#021A1A 0%,#000 100%)', 144);
+  'background:linear-gradient(135deg,#021A1A 0%,#000 100%)', 0, { disableScroll: true, hideNav: false });
 
 /* BUILD PROJECTS — DYNAMIC SCROLL CARDS */
 
@@ -1787,12 +1810,15 @@ buildSticky(
            target="_blank" rel="noopener">
            LIVE PROJECT →
          </a>`
-      : `<span class="proj-live off">IN PROGRESS</span>`;
+      : `<span class="proj-live off">COMPLETED</span>`;
 
     return `
 
-    <div class="ach-top">
-      <span class="ach-slbl">PROJECTS</span>
+    <div class="ach-top" style="margin-bottom:16px;">
+      <div>
+        <div class="sec-lbl">FEATURED WORK</div>
+        <div class="qual-h" style="margin-bottom:0;font-size:clamp(30px,4.2vw,54px);">PROJECTS</div>
+      </div>
       <span class="proj-ctr">
         0${i+1} / 0${C.projects.length}
       </span>
@@ -1846,6 +1872,7 @@ buildSticky(
   {l:'GitHub',   v:'AditiKamath-007'.replace('https://github.com/','github.com/'), h:C.contact.github, s:`<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>`},
   {l:'Gmail',    v:C.contact.gmail, h:`mailto:${C.contact.gmail}`, s:`<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>`},
   {l:'Phone',    v:C.contact.phone, h:`tel:${C.contact.phone.replace(/\s/g,'')}`, s:`<path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>`},
+  {l:'vCard',    v:'Digital Business Card', h:'/card', s:`<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM12 6c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-4 7c0-1.33 2.67-2 4-2s4 .67 4 2v1H8v-1z"/>`},
   {l:'Resume',   v:'Download PDF',  h:C.contact.resume, dl:true, cls:'dl', s:`<path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>`},
 ].forEach(d=>{
   const a=document.createElement('a');

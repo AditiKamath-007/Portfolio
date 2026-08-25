@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditi Kamath | Digital Business Card</title>
+  <meta name="description" content="Digital Business Card & vCard for Aditi Kamath - CSE Student at KLSGIT Belagavi.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --teal: #00FFD1;
+      --teal-dim: rgba(0, 255, 209, 0.12);
+      --teal-glow: rgba(0, 255, 209, 0.3);
+      --navy: #040D1C;
+      --navy-card: #0A1628;
+      --black: #000000;
+      --font-d: 'Bebas Neue', cursive, sans-serif;
+      --font-b: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--black);
+    }
+
+    body {
+      background: var(--black);
+      color: #ffffff;
+      font-family: var(--font-b);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      position: relative;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Ambient Subtle Background Glow matching portfolio */
+    .bg-ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(0, 255, 209, 0.08) 0%, rgba(4, 13, 28, 0.8) 60%, var(--black) 100%);
+    }
+
+    /* Particles Background */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Custom Cursor */
+    #cd {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px var(--teal);
+      transition: width 0.2s, height 0.2s;
+    }
+
+    #cr {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(0, 255, 209, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out, width 0.2s, height 0.2s;
+    }
+
+    body:has(a:hover, button:hover) #cd {
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+    }
+
+    body:has(a:hover, button:hover) #cr {
+      width: 44px;
+      height: 44px;
+      border-color: var(--teal);
+      background: rgba(0, 255, 209, 0.06);
+    }
+
+    @media (max-width: 768px) {
+      #cd, #cr { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* ============================================================
+       💳 VCARD EXECUTIVE CONTAINER
+       ============================================================ */
+    .vcard-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 410px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       👑 HEADER CARD WITH LOGO & PROFILE INFO
+       ============================================================ */
+    .vcard-header {
+      background: var(--navy-card);
+      border: 1px solid rgba(0, 255, 209, 0.25);
+      border-radius: 36px;
+      padding: 36px 24px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      box-shadow: 
+        0 16px 40px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(0, 255, 209, 0.08);
+    }
+
+    /* Profile Image Cutout Container */
+    .logo-box {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      box-shadow: 0 0 25px rgba(0, 255, 209, 0.35), 0 10px 30px rgba(0,0,0,0.6);
+      background: radial-gradient(circle at center, rgba(0, 255, 209, 0.18), var(--navy-card));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Profile Name & Subtitle */
+    .profile-name {
+      font-family: var(--font-d);
+      font-size: 3.3rem;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .profile-subtitle {
+      font-family: var(--font-b);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 8px;
+    }
+
+    /* ============================================================
+       🔘 ACTION PILL BUTTONS
+       ============================================================ */
+    .action-btn {
+      width: 100%;
+      min-height: 64px;
+      border-radius: 999px;
+      background: var(--navy-card);
+      border: 1.5px solid rgba(0, 255, 209, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 24px;
+      color: #ffffff;
+      font-family: var(--font-b);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      background: rgba(0, 255, 209, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 255, 209, 0.25);
+    }
+
+    .btn-icon-svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       🌐 SOCIAL MEDIA ICON BAR
+       ============================================================ */
+    .social-pill-bar {
+      width: 100%;
+      min-height: 68px;
+      border-radius: 999px;
+      background: var(--navy-card);
+      border: 1.5px solid rgba(0, 255, 209, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 0 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 13, 28, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .social-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(0, 255, 209, 0.15);
+      box-shadow: 0 0 16px rgba(0, 255, 209, 0.35);
+    }
+
+    /* ============================================================
+       💼 UTILITY BUTTONS
+       ============================================================ */
+    .utility-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .vcard-download-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      background: rgba(0, 255, 209, 0.08);
+      border: 1px dashed rgba(0, 255, 209, 0.45);
+      color: var(--teal);
+      font-family: var(--font-b);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .vcard-download-btn:hover {
+      background: rgba(0, 255, 209, 0.18);
+      border-style: solid;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(0, 255, 209, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .secondary-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.8);
+      font-family: var(--font-b);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(0, 255, 209, 0.4);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--navy-card);
+      border: 1px solid var(--teal);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-b);
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 255, 209, 0.3);
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cd"></div>
+  <div id="cr"></div>
+
+  <!-- Ambient Glow -->
+  <div class="bg-ambient-glow"></div>
+
+  <!-- Particles Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- vCard Main Container -->
+  <main class="vcard-container">
+
+    <!-- 1. HEADER CARD (Logo & Profile Info) -->
+    <section class="vcard-header">
+      
+      <!-- LOGO AREA (Supports transparent background logo images)
+           Place your transparent logo image file at 'logo.png' or 'logo.svg' in the /card directory.
+           If logo.png is missing, it will automatically fallback to 'logo.svg'. -->
+      <div class="logo-box">
+        <img 
+          src="profile.png" 
+          alt="Aditi Kamath Profile" 
+          class="logo-img" 
+          id="vcard-logo" 
+          onerror="this.onerror=null; this.src='logo.png';"
+        >
+      </div>
+
+      <!-- Name & Subtitle -->
+      <h1 class="profile-name">Aditi Kamath</h1>
+      <p class="profile-subtitle">CSE Student , KLSGIT , Belagavi</p>
+
+    </section>
+
+    <!-- 2. CALL BUTTON -->
+    <a href="tel:+916360463498" class="action-btn">
+      <svg class="btn-icon-svg" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      <span>Call</span>
+    </a>
+
+    <!-- 3. EMAIL BUTTON -->
+    <a href="mailto:aditikalasa@gmail.com" class="action-btn">
+      <svg class="btn-icon-svg" viewBox="0 0 24 24">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      <span>Email</span>
+    </a>
+
+    <!-- 4. WEBSITE BUTTON -->
+    <a href="../index.html" class="action-btn">
+      <svg class="btn-icon-svg" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10z"/>
+      </svg>
+      <span>Website</span>
+    </a>
+
+    <!-- 5. SOCIAL MEDIA ICON BAR -->
+    <div class="social-pill-bar">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/aditi-kamath-1238a3384/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+        </svg>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/AditiKamath-007" target="_blank" rel="noopener" class="social-icon-btn" title="GitHub">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/adi.ti_kamath" target="_blank" rel="noopener" class="social-icon-btn" title="Instagram">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/916360463498" target="_blank" rel="noopener" class="social-icon-btn" title="WhatsApp">
+        <svg viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.461c-1.808 0-3.578-.484-5.128-1.402l-.367-.219-3.81 1 1.017-3.714-.239-.382a10.87 10.87 0 01-1.666-5.787c0-6.012 4.89-10.903 10.903-10.903 2.913 0 5.65 1.134 7.709 3.193 2.059 2.058 3.192 4.796 3.191 7.709 0 6.014-4.89 10.904-10.904 10.904m0-20.004C5.553 1.839 0 7.392 0 14.238c0 2.435.707 4.757 2.046 6.744L0 27.5l6.702-1.758a12.33 12.33 0 005.698 1.405h.005c6.845 0 12.398-5.553 12.399-12.399 0-3.313-1.29-6.427-3.635-8.773C18.824 3.63 15.71 2.339 12.397 2.339z"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- 6. UTILITY BUTTONS (Save Contact, Share, Return) -->
+    <div class="utility-group">
+      
+      <!-- Dynamic vCard File Downloader (.vcf) -->
+      <button onclick="downloadVCard()" class="vcard-download-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="8.5" cy="7" r="4"/>
+          <polyline points="17 11 19 13 23 9"/>
+        </svg>
+        <span>Save Contact (.vcf)</span>
+      </button>
+
+      <div class="secondary-row">
+        <!-- Share Link Button -->
+        <button onclick="shareCard()" class="secondary-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Share</span>
+        </button>
+
+        <!-- Return to Main Portfolio -->
+        <a href="../index.html" class="secondary-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>Portfolio</span>
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-msg">Card link copied!</span>
+  </div>
+
+  <script>
+    /* Custom Cursor Tracking */
+    const cd = document.getElementById('cd');
+    const cr = document.getElementById('cr');
+
+    if (cd && cr) {
+      document.addEventListener('mousemove', e => {
+        cd.style.left = e.clientX + 'px';
+        cd.style.top = e.clientY + 'px';
+        cr.style.left = e.clientX + 'px';
+        cr.style.top = e.clientY + 'px';
+      });
+    }
+
+    /* Ambient Particles */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    if (canvas && ctx) {
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.size = Math.random() * 1.5 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.speedY = (Math.random() - 0.5) * 0.3;
+          this.opacity = Math.random() * 0.4 + 0.1;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+            this.reset();
+          }
+        }
+
+        draw() {
+          ctx.fillStyle = `rgba(0, 255, 209, ${this.opacity})`;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < 35; i++) {
+        particles.push(new Particle());
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+    }
+
+    /* Dynamic vCard (.vcf) Generator */
+    function downloadVCard() {
+      const vcardContent = 
+`BEGIN:VCARD
+VERSION:3.0
+FN:Aditi Kamath
+N:Kamath;Aditi;;;
+TITLE:CSE Student
+ORG:KLS Gogte Institute of Technology, Belagavi
+TEL;TYPE=CELL:+916360463498
+EMAIL;TYPE=INTERNET:aditikalasa@gmail.com
+URL;TYPE=WORK:https://aditi-kamath.vercel.app
+X-SOCIALPROFILE;TYPE=LinkedIn:https://www.linkedin.com/in/aditi-kamath-1238a3384/
+X-SOCIALPROFILE;TYPE=GitHub:https://github.com/AditiKamath-007
+X-SOCIALPROFILE;TYPE=Instagram:https://www.instagram.com/adi.ti_kamath
+NOTE:CSE Student at KLSGIT Belagavi | Portfolio: https://aditi-kamath.vercel.app
+END:VCARD`;
+
+      const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Aditi_Kamath_Contact.vcf');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Contact card downloaded!');
+    }
+
+    /* Share Logic */
+    function shareCard() {
+      const shareData = {
+        title: 'Aditi Kamath | Digital Business Card',
+        text: 'Contact info for Aditi Kamath (CSE Student, KLSGIT Belagavi).',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {
+          copyToClipboard();
+        });
+      } else {
+        copyToClipboard();
+      }
+    }
+
+    function copyToClipboard() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('Card link copied!');
+      }).catch(() => {
+        showToast('Copied: ' + window.location.href);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (toast && toastMsg) {
+        toastMsg.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+    }
+  </script>
+</body>
+</html>
